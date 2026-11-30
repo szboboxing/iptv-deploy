@@ -1,0 +1,28 @@
+services:
+  iptv:
+    image: akiralereal/iptv:latest
+    container_name: iptv
+    init: true
+    ports:
+      - "1905:1905"
+    environment:
+      # 访问密码：设置后所有地址都要带 /密码/ 前缀，例如 http://IP:1905/你的密码/admin
+      # 留空表示不设密码（不建议在公网使用）
+      - mpass=change-me
+      # 容器监听端口，必须与上面 ports 右侧一致
+      - mport=1905
+      # 外部访问地址，用于生成订阅链接与播放器地址，可留空
+      - mhost=
+      # 数据目录，对应下面 volumes 的容器侧路径
+      - mdataDir=/iptv/data
+      # 画质：2=标清 480p，3=高清 720p，4=蓝光 1080p（需 VIP）
+      - mrateType=3
+      - menableHDR=true
+      - menableH265=true
+      # 节目信息更新间隔（小时）
+      - mupdateInterval=6
+      # 同时存活的抓取用无头 Chromium 数，内存 ≤2G 或可用内存偏小的机器设 1
+      - mbrowserConcurrency=1
+    volumes:
+      - ./data:/iptv/data
+    restart: always
